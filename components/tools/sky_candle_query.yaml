@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_candle_query
+  label:
+    en_US: SkyCandleQuery
+    zh_Hans: 光遇蜡烛/代币查询
+  description:
+    en_US: 'Sky: Children of the Light candle / seasonal candle / token balance changes'
+    zh_Hans: '查询光遇蜡烛/季蜡/代币变化'
+spec:
+  parameters:
+    type: object
+    properties:
+      query_type:
+        type: string
+        description: '查询类型，可选值：蜡烛变化查询、季节蜡烛查询、爱心变化查询、升华蜡烛查询、代币变化查询、魔法变化查询。默认蜡烛变化查询。'
+      token:
+        type: string
+        description: '光遇小精灵 token（用户在游戏小精灵「我的」页面复制的完整字段）。如用户未提供过，需先向用户索要。'
+    required:
+      - query_type
+      - token
+  llm_prompt: |
+    Call this function when the user asks about Sky: Children of the Light (光遇) candle balance changes, seasonal candle, ascended candle, hearts, magic, or seasonal tokens (蜡烛/季蜡/升华蜡烛/爱心/魔法/代币).
+    When user says something like "光遇蜡烛", "我的蜡烛", "光遇季蜡", "光遇代币", "光遇爱心", "查一下蜡烛" etc., call this tool.
+    The user must have previously provided their 光遇小精灵 token. If token is unknown, first ask the user to provide it (copy from the 小精灵 "我的" page), then retry.
+    query_type should be one of: 蜡烛变化查询, 季节蜡烛查询, 爱心变化查询, 升华蜡烛查询, 代币变化查询, 魔法变化查询. Default to 蜡烛变化查询 if unclear.
+    Returns the formatted query result. Just present the result to the user directly.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkyCandleQuery

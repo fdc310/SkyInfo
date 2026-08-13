@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_season_info
+  label:
+    en_US: SkySeasonInfo
+    zh_Hans: 光遇季节结束时间
+  description:
+    en_US: 'Sky: Children of the Light season end time'
+    zh_Hans: '查询光遇季节结束时间'
+spec:
+  parameters:
+    type: object
+    properties: {}
+    required: []
+  llm_prompt: |
+    Call this function when the user asks about Sky: Children of the Light (光遇) current season or when the season ends.
+    When user says something like "光遇季节", "光遇季节什么时候结束", "光遇这个季节到几号", "Sky season end" etc., call this tool.
+    Returns the formatted season end time. Just present the result to the user directly.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkySeasonInfo

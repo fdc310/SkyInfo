@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_magic
+  label:
+    en_US: SkyMagic
+    zh_Hans: 光遇今日免费魔法
+  description:
+    en_US: 'Sky: Children of the Light daily free magic'
+    zh_Hans: '查询光遇今日免费魔法'
+spec:
+  parameters:
+    type: object
+    properties: {}
+    required: []
+  llm_prompt: |
+    Call this function when the user asks about Sky: Children of the Light (光遇) daily free magic (今日免费魔法/免费魔法/魔法).
+    Returns the free magic list for today. Present the result to the user directly.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkyMagic

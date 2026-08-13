@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_image_query
+  label:
+    en_US: SkyImageQuery
+    zh_Hans: 光遇图片位置查询
+  description:
+    en_US: 'Sky: Children of the Light image-based location query (quest location, candle locations, seasonal candle, magic, spirits)'
+    zh_Hans: '查询光遇图片类位置（任务位置/大蜡烛/季蜡/魔法图/复刻）'
+spec:
+  parameters:
+    type: object
+    properties:
+      query_type:
+        type: string
+        description: '查询的图片类型，可选值：任务位置、复刻、大蜡烛、季蜡位置、魔法图。'
+    required:
+      - query_type
+  llm_prompt: |
+    Call this function when the user asks for Sky: Children of the Light (光遇) image-based location, such as daily quest location (任务位置/任务位置图片), large candle location (大蜡烛/蜡烛位置), seasonal candle location (季蜡位置), free magic location image (魔法图/魔法图片), or traveling spirit location (复刻/先祖/复刻先祖).
+    query_type must be one of: 任务位置, 复刻, 大蜡烛, 季蜡位置, 魔法图.
+    Returns an image. Since the image is binary data, advise the user to send the corresponding keyword directly so the plugin can send the image.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkyImageQuery

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_daily_quest
+  label:
+    en_US: SkyDailyQuest
+    zh_Hans: 光遇每日任务
+  description:
+    en_US: 'Sky: Children of the Light daily quests'
+    zh_Hans: '查询光遇每日任务'
+spec:
+  parameters:
+    type: object
+    properties: {}
+    required: []
+  llm_prompt: |
+    Call this function when the user asks about Sky: Children of the Light (光遇) daily quests / tasks for today or tomorrow.
+    When user says something like "光遇任务", "光遇今天任务", "光遇每日任务", "光遇明天的任务", "Sky daily quest" etc., call this tool.
+    Returns the formatted quest list. Just present the result to the user directly.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkyDailyQuest

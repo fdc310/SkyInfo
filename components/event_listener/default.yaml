@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: EventListener
+metadata:
+  name: default
+  label:
+    en_US: SkyInfoEventListener
+    zh_Hans: SkyInfoEventListener
+spec:
+execution:
+  python:
+    path: default.py
+    attr: SkyInfoEventListener

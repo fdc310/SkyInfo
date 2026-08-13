@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: sky_red_stone
+  label:
+    en_US: SkyRedStone
+    zh_Hans: 光遇红石天气预报
+  description:
+    en_US: 'Sky: Children of the Light red stone weather forecast'
+    zh_Hans: '查询光遇红石天气预报'
+spec:
+  parameters:
+    type: object
+    properties: {}
+    required: []
+  llm_prompt: |
+    Call this function when the user asks about Sky: Children of the Light (光遇) red stone / shard eruption (红石/碎石/红石天气).
+    Returns the red stone weather forecast image URLs. Present the image URLs to the user directly.
+execution:
+  python:
+    path: sky_tools.py
+    attr: SkyRedStone

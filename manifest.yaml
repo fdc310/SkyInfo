@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: fdc310
+  name: SkyInfo
+  repository: ""
+  version: 0.3.0
+  description:
+    en_US: 'Sky: Children of the Light helper. AI auto-invokes tools and keyword triggers for daily quests, season countdown, red stone weather, and image-based locations (candles, seasonal candles, magic, spirits, quest locations) via api.t1qq.com, plus height and candle queries via ovoav.com'
+    zh_Hans: '光遇助手，支持 AI 自动调用与关键词触发，查询每日任务、季节倒计时、红石天气、图片类位置（大蜡烛/季蜡/魔法/复刻/任务位置）等免费接口（数据来自应天API t1qq.com），以及身高、蜡烛/代币查询（数据来自独角兽API ovoav.com）'
+    zh_Hant: '光遇助手，支援 AI 自動呼叫與關鍵詞觸發，查詢每日任務、季節倒計時、紅石天氣、圖片類位置（大蠟燭/季蠟/魔法/復刻/任務位置）等免費接口（數據來自應天API t1qq.com），以及身高、蠟燭/代幣查詢（數據來自獨角獸API ovoav.com）'
+  label:
+    en_US: SkyInfo
+    zh_Hans: 光遇助手
+    zh_Hant: 光遇助手
+  icon: assets/icon.svg
+spec:
+  config:
+    - name: t1qq_api_key
+      type: string
+      label:
+        en_US: t1qq API Key
+        zh_Hans: 应天API 密钥
+      required: true
+      default: ""
+      description:
+        en_US: 'For all free endpoints. Get from https://api.t1qq.com/user/key'
+        zh_Hans: '所有免费接口用。在 https://api.t1qq.com/user/key 申请'
+    - name: api_key
+      type: string
+      label:
+        en_US: ovoav API Key
+        zh_Hans: 独角兽API 密钥
+      required: false
+      default: ""
+      description:
+        en_US: 'For height and candle/token queries. Get from https://ovoav.com/user/key'
+        zh_Hans: '身高、蜡烛/代币查询用。在 https://ovoav.com/user/key 申请'
+    - name: enable_height
+      type: boolean
+      label:
+        en_US: Enable Height Query (paid API)
+        zh_Hans: 开启身高查询（付费接口）
+      required: false
+      default: false
+      description:
+        en_US: 'Paid API about 0.03 CNY/call, requires friend-code binding'
+        zh_Hans: '付费接口约0.03元/次，需绑定好友码'
+  components:
+    EventListener:
+      fromDirs:
+        - path: components/event_listener/
+    Tool:
+      fromDirs:
+        - path: components/tools/
+execution:
+  python:
+    path: main.py
+    attr: SkyInfo

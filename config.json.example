@@ -1,0 +1,5 @@
+{
+    "t1qq_api_key": "你的应天API密钥（免费接口）",
+    "api_key": "你的独角兽API密钥（身高/蜡烛）",
+    "enable_height": false
+}
